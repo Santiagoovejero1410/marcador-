@@ -56,7 +56,7 @@ export default async (req) => {
     const activo = data.some((l) => l.m.some((m) => VIVO.includes(m.s) || (m.s === "NS" && new Date(m.t) - Date.now() < 2700000)));
     return out(data, d === hoy ? (activo ? 600 : 2700) : 7200);
   } catch (e) {
-    return fail("No se pudo consultar la API de fútbol");
+return fail("No se pudo consultar la API de fútbol: " + e.message);
   }
 };
 export const config = { path: "/api" };
