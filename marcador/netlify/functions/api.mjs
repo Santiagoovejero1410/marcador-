@@ -48,7 +48,7 @@ export default async (req) => {
       if (!LIGAS.includes(id)) continue;
       (g[id] ??= { id, n: x.league.name, c: x.league.country, m: [] }).m.push({
         s: x.fixture.status.short, e: x.fixture.status.elapsed, t: x.fixture.date,
-        h: x.teams.home.name, a: x.teams.away.name, hs: x.goals.home, as: x.goals.away,
+        h: x.teams.home.name, a: x.teams.away.name, hl: x.teams.home.logo, al: x.teams.away.logo, hs: x.goals.home, as: x.goals.away,
       });
     }
     const data = LIGAS.filter((id) => g[id]).map((id) => ({ ...g[id], m: g[id].m.sort((a, b) => (a.t < b.t ? -1 : 1)) }));
