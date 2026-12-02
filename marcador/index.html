@@ -51,7 +51,7 @@ summary span{color:var(--muted);font-size:14px}
 @keyframes p{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.st.live::before{animation:none}}
 .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.t.h{text-align:right}
+.t{display:flex;align-items:center;gap:6px;min-width:0}.t.h{justify-content:flex-end}.t b{font-weight:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t img{width:22px;height:22px;object-fit:contain;flex:none}
 .t.w{font-weight:600}
 .sc{font:700 22px/1 var(--num);text-align:center;background:var(--bg);border-radius:6px;padding:6px 0}
 .live-sc{color:var(--live)}
@@ -86,6 +86,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:20px 12px 32p
 </header>
 
 <main class="wrap">
+  
   <section id="pp">
     <div class="chips" id="chips" role="group" aria-label="Filtrar partidos"></div>
     <div id="list"></div>
@@ -151,7 +152,7 @@ function row(m){
   const hora=new Date(m.t).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:TZ});
   const st=e==="live"?`<span class="st live">${m.s==="HT"?"Descanso":(m.e||"")+"′"}</span>`:e==="fin"?'<span class="st">Final</span>':`<span class="st">${OTRO.includes(m.s)?"Susp.":hora}</span>`;
   const gH=e==="fin"&&m.hs>m.as,gA=e==="fin"&&m.as>m.hs;
-  return`<div class="match">${st}<span class="t h ${gH?"w":""}">${m.h}</span><span class="sc ${e==="live"?"live-sc":""}">${jugado?m.hs+" - "+m.as:"-"}</span><span class="t ${gA?"w":""}">${m.a}</span></div>`;
+  return`<div class="match">${st}<span class="t h ${gH?"w":""}"><b>${m.h}</b>${m.hl?`<img src="${m.hl}" alt="" loading="lazy">`:""}</span><span class="sc ${e==="live"?"live-sc":""}">${jugado?m.hs+" - "+m.as:"-"}</span><span class="t ${gA?"w":""}">${m.al?`<img src="${m.al}" alt="" loading="lazy">`:""}<b>${m.a}</b></span></div>`;
 }
 
 function renderTabla(){
